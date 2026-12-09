@@ -1,0 +1,34 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin PHC Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:#eef1f5;color:#17212b}
+header{background:#1e2a38;color:#fff;padding:12px 24px;display:flex;gap:14px;align-items:center}header b{flex:1;font-size:15px}
+input{padding:6px 10px;border-radius:6px;border:1px solid #44566b;background:#2a3a4d;color:#fff}button{padding:6px 12px;border-radius:6px;border:0;background:#0a6c74;color:#fff;cursor:pointer}
+main{max-width:1100px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:16px}
+section{background:#fff;border:1px solid #d8dee5;border-radius:8px;padding:16px;overflow:auto}h2{font-size:15px;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-top:1px solid #e3e8ee;vertical-align:top}th{color:#5b6877}
+.k{display:flex;gap:10px;flex-wrap:wrap}.k div{flex:1;min-width:110px;background:#f3f5f7;border-radius:6px;padding:10px}.k b{display:block;font-size:22px}.deny{color:#b3261e}.muted{color:#5b6877}
+</style>
+<header><b>Admin PHC Assistant</b><input id="t" type="password" placeholder="Token admin"><button id="go">Muat</button><button id="rl">Muat ulang menu &amp; SOP</button></header>
+<main id="m"><section><p class="muted">Masukkan token admin (env <code>ADMIN_TOKEN</code>).</p></section></main>
+<script>
+const $=s=>document.querySelector(s),m=$("#m");let tok=sessionStorage.getItem("adm")||"";$("#t").value=tok;
+const H=()=>({"X-Admin-Token":$("#t").value});
+function tbl(rows,cols){const t=document.createElement("table");t.innerHTML="<thead><tr>"+cols.map(c=>"<th>"+c[1]+"</th>").join("")+"</tr></thead>";
+ const b=document.createElement("tbody");rows.forEach(r=>{const tr=document.createElement("tr");cols.forEach(c=>{const td=document.createElement("td");td.textContent=Array.isArray(r[c[0]])?r[c[0]].join(", "):(r[c[0]]??"");if(c[0]==="decision"&&r[c[0]]==="deny")td.className="deny";tr.appendChild(td)});b.appendChild(tr)});
+ if(!rows.length){b.innerHTML='<tr><td class="muted" colspan="'+cols.length+'">Belum ada data</td></tr>'}t.appendChild(b);return t}
+function sec(title,node){const s=document.createElement("section"),h=document.createElement("h2");h.textContent=title;s.append(h,node);m.appendChild(s)}
+async function load(){sessionStorage.setItem("adm",$("#t").value);const r=await fetch("/v1/admin/summary",{headers:H()});m.textContent="";
+ if(!r.ok){sec("Gagal",document.createTextNode("Token admin salah atau server tidak merespons."));return}
+ const d=await r.json(),k=document.createElement("div");k.className="k";
+ const tot=Object.values(d.audit_counts).reduce((a,b)=>a+b,0);
+ [["Aktivitas tercatat",tot],["Ditolak (hak akses)",d.denied],["Suka",d.feedback.up],["Kurang membantu",d.feedback.down]].forEach(([l,v])=>{const x=document.createElement("div");x.innerHTML="<b></b><span class=muted></span>";x.firstChild.textContent=v;x.lastChild.textContent=l;k.appendChild(x)});
+ sec("Ringkasan",k);
+ sec("Pertanyaan tak terjawab (tambah kata kunci/sinonim dari sini)",tbl(d.unanswered,[["text","Pertanyaan"],["n","Jumlah"]]));
+ sec("Aktivitas terakhir (audit, append-only)",tbl(d.recent_audit,[["ts","Waktu"],["user","User"],["app_id","App"],["action","Aksi"],["resource","Sumber"],["decision","Keputusan"]]));
+ sec("Komentar feedback",tbl(d.recent_feedback,[["ts","Waktu"],["rating","Nilai"],["comment","Komentar"]]));
+ sec("Aplikasi & menu",tbl(d.apps,[["app_id","App"],["name","Nama"],["menus","Jumlah menu"]]));
+ sec("Dokumen SOP terindeks",tbl(d.sop,[["doc_no","No."],["rev","Rev"],["title","Judul"],["roles","Boleh dilihat"]]));
+ sec("Katalog named query",tbl(d.queries.map(q=>({...q})),[["id","ID"],["title","Judul"],["roles","Role"]]))}
+$("#go").onclick=load;$("#rl").onclick=async()=>{const r=await fetch("/v1/admin/reload",{method:"POST",headers:H()});alert(r.ok?"Menu dan SOP dimuat ulang.":"Gagal: token salah.");if(r.ok)load()};
+if(tok)load();
+</script></html>

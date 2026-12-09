@@ -1,0 +1,12 @@
+{
+  "app_id": "smart-inventory",
+  "version": "2026-12-09",
+  "base_url": "/demo/inventory",
+  "menus": [
+    {"title": "Stok Barang", "path": "/stock", "breadcrumb": "Inventori > Stok", "keywords": ["stock", "persediaan", "sisa barang"]},
+    {"title": "Penerimaan Barang", "path": "/receiving", "breadcrumb": "Transaksi > Penerimaan", "keywords": ["GR", "goods receipt", "terima barang"]},
+    {"title": "Transfer Antar Gudang", "path": "/transfer", "breadcrumb": "Transaksi > Transfer", "keywords": ["mutasi", "pindah barang", "transfer stok"]},
+    {"title": "Stock Opname", "path": "/opname", "breadcrumb": "Inventori > Opname", "keywords": ["opname", "cek fisik", "hitung stok"], "required_role": "INV_ADMIN"},
+    {"title": "Master Barang", "path": "/master/item", "breadcrumb": "Master > Barang", "keywords": ["item", "part", "material"]}
+  ]
+}

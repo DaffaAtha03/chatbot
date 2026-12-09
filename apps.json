@@ -1,0 +1,8 @@
+[
+  {"app_id": "smart-procurement", "name": "Smart Procurement", "origins": ["http://localhost:8000", "http://127.0.0.1:8000"],
+   "alg": "HS256", "secret": "demo-secret-procurement-GANTI-DI-PRODUKSI", "active": true},
+  {"app_id": "smart-inventory", "name": "Smart Inventory", "origins": ["http://localhost:8000", "http://127.0.0.1:8000"],
+   "alg": "HS256", "secret": "demo-secret-inventory-GANTI-DI-PRODUKSI", "active": true},
+  {"app_id": "smart-invoice", "name": "Smart Invoice", "origins": ["http://localhost:8000", "http://127.0.0.1:8000"],
+   "alg": "HS256", "secret": "demo-secret-invoice-GANTI-DI-PRODUKSI", "active": true}
+]

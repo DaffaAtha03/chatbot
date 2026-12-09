@@ -1,0 +1,176 @@
+[
+  {
+    "query_id": "po_open",
+    "version": 1,
+    "title": "PO yang masih open",
+    "app_id": "smart-procurement",
+    "roles": [
+      "PROC_USER",
+      "PROC_MGR"
+    ],
+    "keywords": [
+      "po open",
+      "po terbuka",
+      "po belum selesai",
+      "po outstanding",
+      "daftar po open"
+    ],
+    "sql": "SELECT po_no, supplier, unit, order_date, due_date, value FROM po WHERE status = 'OPEN' AND (:unit IS NULL OR unit = :unit) AND (:supplier IS NULL OR supplier = :supplier) ORDER BY due_date, po_no",
+    "columns": [
+      {
+        "key": "po_no",
+        "label": "No. PO",
+        "type": "text"
+      },
+      {
+        "key": "supplier",
+        "label": "Supplier",
+        "type": "text"
+      },
+      {
+        "key": "unit",
+        "label": "Unit",
+        "type": "text"
+      },
+      {
+        "key": "order_date",
+        "label": "Tgl order",
+        "type": "date"
+      },
+      {
+        "key": "due_date",
+        "label": "Jatuh tempo",
+        "type": "date"
+      },
+      {
+        "key": "value",
+        "label": "Nilai",
+        "type": "money"
+      }
+    ],
+    "scope": {
+      "param": "unit",
+      "claim": "unit",
+      "bypass_roles": [
+        "PROC_MGR"
+      ]
+    },
+    "params": [
+      "supplier"
+    ],
+    "max_rows": 5000,
+    "preview": [
+      "po_no",
+      "supplier",
+      "due_date",
+      "value"
+    ]
+  },
+  {
+    "query_id": "po_open_by_supplier",
+    "version": 1,
+    "title": "PO open per supplier",
+    "app_id": "smart-procurement",
+    "roles": [
+      "PROC_USER",
+      "PROC_MGR"
+    ],
+    "keywords": [
+      "po per supplier",
+      "po open per supplier",
+      "rekap po supplier",
+      "ringkasan po supplier",
+      "total po supplier"
+    ],
+    "sql": "SELECT supplier, COUNT(*) AS jumlah_po, SUM(value) AS total_nilai FROM po WHERE status = 'OPEN' AND (:unit IS NULL OR unit = :unit) GROUP BY supplier ORDER BY total_nilai DESC",
+    "columns": [
+      {
+        "key": "supplier",
+        "label": "Supplier",
+        "type": "text"
+      },
+      {
+        "key": "jumlah_po",
+        "label": "Jumlah PO",
+        "type": "number"
+      },
+      {
+        "key": "total_nilai",
+        "label": "Total nilai",
+        "type": "money"
+      }
+    ],
+    "scope": {
+      "param": "unit",
+      "claim": "unit",
+      "bypass_roles": [
+        "PROC_MGR"
+      ]
+    },
+    "params": [],
+    "max_rows": 500,
+    "preview": [
+      "supplier",
+      "jumlah_po",
+      "total_nilai"
+    ]
+  },
+  {
+    "query_id": "stock_below_min",
+    "version": 1,
+    "title": "Stok di bawah minimum",
+    "app_id": "smart-inventory",
+    "roles": [
+      "INV_USER",
+      "INV_ADMIN"
+    ],
+    "keywords": [
+      "stok menipis",
+      "stok di bawah minimum",
+      "stok minimum",
+      "stok kritis",
+      "barang hampir habis"
+    ],
+    "sql": "SELECT part_no, name, site, qty_onhand, min_qty, (min_qty - qty_onhand) AS kekurangan FROM stock WHERE qty_onhand < min_qty ORDER BY kekurangan DESC, part_no",
+    "columns": [
+      {
+        "key": "part_no",
+        "label": "Kode",
+        "type": "text"
+      },
+      {
+        "key": "name",
+        "label": "Nama barang",
+        "type": "text"
+      },
+      {
+        "key": "site",
+        "label": "Gudang",
+        "type": "text"
+      },
+      {
+        "key": "qty_onhand",
+        "label": "Stok",
+        "type": "number"
+      },
+      {
+        "key": "min_qty",
+        "label": "Minimum",
+        "type": "number"
+      },
+      {
+        "key": "kekurangan",
+        "label": "Kurang",
+        "type": "number"
+      }
+    ],
+    "params": [],
+    "max_rows": 2000,
+    "preview": [
+      "part_no",
+      "name",
+      "qty_onhand",
+      "kekurangan"
+    ]
+  }
+]

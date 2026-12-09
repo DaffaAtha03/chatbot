@@ -1,0 +1,11 @@
+[
+  ["po", "purchase order", "pesanan pembelian", "order pembelian"],
+  ["pr", "purchase request", "permintaan beli", "pengajuan pembelian"],
+  ["stok", "stock", "persediaan"],
+  ["terima", "diterima", "penerimaan", "gr", "goods receipt"],
+  ["opname", "stock opname", "cek fisik"],
+  ["approve", "approval", "persetujuan", "setujui", "disetujui"],
+  ["supplier", "vendor", "pemasok", "rekanan"],
+  ["tagihan", "invoice", "faktur"],
+  ["bayar", "pembayaran", "payment"]
+]

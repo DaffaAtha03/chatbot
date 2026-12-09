@@ -1,0 +1,9 @@
+{
+  "app_id": "smart-invoice",
+  "version": "2026-12-09",
+  "base_url": "/demo/invoice",
+  "menus": [
+    {"title": "Invoice Supplier", "path": "/supplier-invoice", "breadcrumb": "Transaksi > Invoice Supplier", "keywords": ["tagihan", "faktur", "invoice masuk"]},
+    {"title": "Jadwal Pembayaran", "path": "/payment-schedule", "breadcrumb": "Pembayaran > Jadwal", "keywords": ["bayar", "jatuh tempo", "payment"]}
+  ]
+}

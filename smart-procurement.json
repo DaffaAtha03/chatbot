@@ -1,0 +1,12 @@
+{
+  "app_id": "smart-procurement",
+  "version": "2026-12-09",
+  "base_url": "/demo/procurement",
+  "menus": [
+    {"title": "Purchase Request", "path": "/pr/list", "breadcrumb": "Transaksi > PR", "keywords": ["PR", "permintaan beli", "pengajuan pembelian"]},
+    {"title": "Purchase Order", "path": "/po/list", "breadcrumb": "Transaksi > PO", "keywords": ["PO", "pesanan pembelian", "order pembelian"]},
+    {"title": "Approval PO", "path": "/po/approval", "breadcrumb": "Transaksi > PO > Approval", "keywords": ["approve", "persetujuan", "setujui po"], "required_role": "PROC_MGR"},
+    {"title": "Master Supplier", "path": "/master/supplier", "breadcrumb": "Master > Supplier", "keywords": ["vendor", "pemasok", "rekanan"]},
+    {"title": "Laporan Pembelian", "path": "/report/purchasing", "breadcrumb": "Laporan > Pembelian", "keywords": ["report", "rekap pembelian"]}
+  ]
+}
